@@ -24,6 +24,30 @@
           "value": "这个猜想检验零点的离散程度能否限制多项式在某个零点周围保持单叶性的范围。作者指出，若猜想成立，结合 Alexander–Kakeya 定理便可推出同一指数下的 Borcea 方差界。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint p = 1 and repeated roots are included. The disk includes its boundary, while equality at the radius threshold falls outside the premise. The degree-one sine factor is zero.",
+        "correspondence": {
+          "conclusion": "The polynomial evaluation is noninjective on the closed disk centered at zero with radius r, as expressed by negating Set.InjOn.",
+          "correspondence": "The source quantifiers and radius inequality match the frozen definitions and proposition. The complex norm metric identifies the Lean closed ball with the written disk.",
+          "definitions": "Lean uses the root multiset, divides by the exact degree, takes the 1/p power and infimizes over all complex centers. Continuity and coercivity show that this infimum is the minimum printed in the paper.",
+          "hypotheses": "F has complex coefficients and positive exact degree n, F(0) = 0, p is real with p ≥ 1 and r is real and strictly larger than σₚ(F) sin(π/n).",
+          "reviewer": "site-review-hwtt6Af8XXUhZFa3aGGvk6Nhdh4s8wZm1Rc3z3hD0BU",
+          "scope": "The frozen positive-degree reading includes n = 1, where the threshold is zero, and the upstream refutation uses n = 4. The paper gives the quadratic case and treats the variance bound as a consequence conditional on the conjecture.",
+          "source_statement": "The target is the universal Conjecture 4 in arXiv:1010.5167v2, §5, p. 10, using Definition 2.1 and the root multiplicity convention in §2."
+        },
+        "dependencies": "The target uses Mathlib complex polynomial roots and evaluation, real powers and sine, the complex metric and Set.InjOn. The infimum agrees with the paper minimum because the continuous moment is coercive.",
+        "domains": "The degree is a positive natural number. The coefficients, roots, centers and evaluation argument are complex. The exponent, moment and radius are real.",
+        "evidence": {
+          "audit_sha256": "e52db7d7851ff5a16c05027531fdda11dc74c8be9894a3de909918b29845efd2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "87305d84a60bdd9354e87d613dd0c44becf187e6824f42859b8e0bbb467dbafb"
+        },
+        "nonvacuity": "Positive-degree powers of z satisfy the degree and origin assumptions, the moment is finite and nonnegative, and a strictly larger real radius exists.",
+        "preparer": "site-publication-b1888baca2dd73748a9ffe1e3d80c476c92f5cfa",
+        "reviewer": "site-review-hwtt6Af8XXUhZFa3aGGvk6Nhdh4s8wZm1Rc3z3hD0BU",
+        "source_sha256": "7e4dea9518f6f1b00f54f7c99f35b0c8d161e230cb4740890d121cf673d0383c",
+        "target_digest": "ae594f4d2f052afb55d2f700caf0ed008ebf8347da6f2db56f19ef4134b8f861"
+      },
       "source": {
         "authors": [
           "Dmitry Khavinson",
@@ -38,7 +62,7 @@
         "revision": "b1888baca2dd73748a9ffe1e3d80c476c92f5cfa",
         "sha256": "7e4dea9518f6f1b00f54f7c99f35b0c8d161e230cb4740890d121cf673d0383c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae594f4d2f052afb55d2f700caf0ed008ebf8347da6f2db56f19ef4134b8f861"
     }
   }
