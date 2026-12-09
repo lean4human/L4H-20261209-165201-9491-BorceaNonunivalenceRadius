@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165201-9491-BorceaNonunivalenceRadius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F\\in\\mathbb C[z]$ have degree $n\\ge 1$ and satisfy $F(0)=0$. For each finite real $p\\ge1$, let $z_1,\\ldots,z_n$ be the zeros of $F$ counted with multiplicity and set\n$$\n\\sigma_p(F)=\\min_{c\\in\\mathbb C}\\left(\\frac1n\\sum_{j=1}^n|z_j-c|^p\\right)^{1/p}.\n$$\nIs it true that for every such polynomial and every such $p$, whenever $r>\\sigma_p(F)\\sin(\\pi/n)$, the restriction of $F$ to the closed disk $\\{z\\in\\mathbb C:|z|\\le r\\}$ fails to be injective?",
+          "title": "Nonunivalence radius conjecture for complex polynomials (Conjecture 4)",
+          "value": "The conjecture tests whether the spread of the roots controls how far injectivity can extend around a root. The authors observe that an affirmative answer, together with the Alexander–Kakeya theorem, would imply Borcea’s variance bound at the same exponent."
+        },
+        "zh": {
+          "statement": "设 $F\\in\\mathbb C[z]$ 的次数为 $n\\ge 1$，且 $F(0)=0$。对每个有限实数 $p\\ge1$，记 $z_1,\\ldots,z_n$ 为 $F$ 的零点，按代数重数计，并定义\n$$\n\\sigma_p(F)=\\min_{c\\in\\mathbb C}\\left(\\frac1n\\sum_{j=1}^n|z_j-c|^p\\right)^{1/p}.\n$$\n是否对每个这样的 $F$ 和 $p$，只要 $r>\\sigma_p(F)\\sin(\\pi/n)$，$F$ 在以零为圆心的闭圆盘 $\\{z\\in\\mathbb C:|z|\\le r\\}$ 上就不具有单叶性（即限制映射不具单射性）？",
+          "title": "复多项式的非单叶半径猜想（猜想 4）",
+          "value": "这个猜想检验零点的离散程度能否限制多项式在某个零点周围保持单叶性的范围。作者指出，若猜想成立，结合 Alexander–Kakeya 定理便可推出同一指数下的 Borcea 方差界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitry Khavinson",
+          "Rajesh Pereira",
+          "Mihai Putinar",
+          "Edward B. Saff",
+          "Serguei Shimorin"
+        ],
+        "locator": "§5, Conjecture 4, p. 10 (PDF p. 10), following Theorem 5.1 (Alexander–Kakeya).",
+        "path": "README.md",
+        "prior_credit": "Khavinson, Pereira, Putinar, Saff, and Shimorin formulate Conjecture 4 and verify the quadratic case in §5. The cited TrureTuring declaration refutes the full assertion with the degree-four polynomial z − z⁴ at p = 1 and radius 5/8.",
+        "revision": "b1888baca2dd73748a9ffe1e3d80c476c92f5cfa",
+        "sha256": "7e4dea9518f6f1b00f54f7c99f35b0c8d161e230cb4740890d121cf673d0383c"
+      },
+      "state": "preparing",
+      "target_digest": "ae594f4d2f052afb55d2f700caf0ed008ebf8347da6f2db56f19ef4134b8f861"
+    }
+  }
 }
