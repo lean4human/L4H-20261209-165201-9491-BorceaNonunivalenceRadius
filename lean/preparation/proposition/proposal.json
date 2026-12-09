@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F\\in\\mathbb C[z]$ have degree $n\\ge 1$ and satisfy $F(0)=0$.",
+      "id": "positive-degree-origin",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n → ∀ F : ℂ[X], F.natDegree = n → F.eval 0 = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each finite real $p\\ge1$",
+      "id": "finite-exponent",
+      "lean_fragment": "∀ p : ℝ, 1 ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $z_1,\\ldots,z_n$ be the zeros of $F$ counted with multiplicity and set\n$$\n\\sigma_p(F)=\\min_{c\\in\\mathbb C}\\left(\\frac1n\\sum_{j=1}^n|z_j-c|^p\\right)^{1/p}.\n$$",
+      "id": "root-moment",
+      "lean_fragment": "noncomputable def KhavinsonNonunivalenceRadius.rootMoment (F : ℂ[X]) (p : ℝ) (c : ℂ) : ℝ :=\n  ((F.roots.map (fun z => ‖z - c‖ ^ p)).sum / F.natDegree) ^ (1 / p)\n\n/-- The infimum of the normalized root moment over complex centers. -/\nnoncomputable def KhavinsonNonunivalenceRadius.sigma (F : ℂ[X]) (p : ℝ) : ℝ :=\n  ⨅ c : ℂ, KhavinsonNonunivalenceRadius.rootMoment F p c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whenever $r>\\sigma_p(F)\\sin(\\pi/n)$",
+      "id": "strict-radius",
+      "lean_fragment": "∀ r : ℝ, KhavinsonNonunivalenceRadius.sigma F p * Real.sin (Real.pi / n) < r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the restriction of $F$ to the closed disk $\\{z\\in\\mathbb C:|z|\\le r\\}$ fails to be injective?",
+      "id": "closed-disk-noninjectivity",
+      "lean_fragment": "¬ Set.InjOn (fun z => F.eval z) (Metric.closedBall (0 : ℂ) r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1888baca2dd73748a9ffe1e3d80c476c92f5cfa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the universal conjecture on closed disks, from the root multiset to the strict radius premise. A separately cited Lean declaration supplies the complete refutation using a polynomial of degree four.",
+      "credit": "Dmitry Khavinson, Rajesh Pereira, Mihai Putinar, Edward B. Saff and Serguei Shimorin formulate Conjecture 4 and verify the quadratic case in §5 of arXiv:1010.5167v2. The fixed TrureTuring declaration supplies the refutation of the full conjecture.",
+      "motivation": "Conjecture 4 asks whether the spread of the roots bounds the radius of injectivity around a root. In §5 the authors observe that an affirmative answer, combined with the Alexander–Kakeya theorem, would imply Borcea’s variance bound at the same exponent.",
+      "statement": "Let $F\\in\\mathbb C[z]$ have degree $n\\ge 1$ and satisfy $F(0)=0$. For each finite real $p\\ge1$, let $z_1,\\ldots,z_n$ be the zeros of $F$ counted with multiplicity and set\n$$\n\\sigma_p(F)=\\min_{c\\in\\mathbb C}\\left(\\frac1n\\sum_{j=1}^n|z_j-c|^p\\right)^{1/p}.\n$$\nIs it true that for every such polynomial and every such $p$, whenever $r>\\sigma_p(F)\\sin(\\pi/n)$, the restriction of $F$ to the closed disk $\\{z\\in\\mathbb C:|z|\\le r\\}$ fails to be injective?",
+      "title": "Nonunivalence radius conjecture for complex polynomials (Conjecture 4)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述保留了按重数计的零点、严格半径条件以及闭圆盘上的全称断言。另引的 Lean 声明用一个四次多项式否证了完整猜想。",
+      "credit": "Dmitry Khavinson、Rajesh Pereira、Mihai Putinar、Edward B. Saff 和 Serguei Shimorin 在 arXiv:1010.5167v2 第 5 节提出猜想 4，并验证二次情形。完整猜想的否证引用 TrureTuring 固定提交的声明。",
+      "motivation": "猜想 4 问多项式零点的离散程度能否限制它在某个零点周围保持单叶性的半径。作者在第 5 节指出，若猜想成立，结合 Alexander–Kakeya 定理就可推出同一指数下的 Borcea 方差界。",
+      "statement": "设 $F\\in\\mathbb C[z]$ 的次数为 $n\\ge 1$，且 $F(0)=0$。对每个有限实数 $p\\ge1$，记 $z_1,\\ldots,z_n$ 为 $F$ 的零点，按代数重数计，并定义\n$$\n\\sigma_p(F)=\\min_{c\\in\\mathbb C}\\left(\\frac1n\\sum_{j=1}^n|z_j-c|^p\\right)^{1/p}.\n$$\n是否对每个这样的 $F$ 和 $p$，只要 $r>\\sigma_p(F)\\sin(\\pi/n)$，$F$ 在以零为圆心的闭圆盘 $\\{z\\in\\mathbb C:|z|\\le r\\}$ 上就不具有单叶性（即限制映射不具单射性）？",
+      "title": "复多项式的非单叶半径猜想（猜想 4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165201-9491-BorceaNonunivalenceRadius",
+  "review_scope": {
+    "boundary_cases": "The endpoint p = 1 and repeated roots are included. The disk includes its boundary, while equality at the radius threshold falls outside the premise. The degree-one sine factor is zero.",
+    "correspondence": {
+      "conclusion": "The polynomial evaluation is noninjective on the closed disk centered at zero with radius r, as expressed by negating Set.InjOn.",
+      "correspondence": "The source quantifiers and radius inequality match the frozen definitions and proposition. The complex norm metric identifies the Lean closed ball with the written disk.",
+      "definitions": "Lean uses the root multiset, divides by the exact degree, takes the 1/p power and infimizes over all complex centers. Continuity and coercivity show that this infimum is the minimum printed in the paper.",
+      "hypotheses": "F has complex coefficients and positive exact degree n, F(0) = 0, p is real with p ≥ 1 and r is real and strictly larger than σₚ(F) sin(π/n).",
+      "reviewer": "site-review-hwtt6Af8XXUhZFa3aGGvk6Nhdh4s8wZm1Rc3z3hD0BU",
+      "scope": "The frozen positive-degree reading includes n = 1, where the threshold is zero, and the upstream refutation uses n = 4. The paper gives the quadratic case and treats the variance bound as a consequence conditional on the conjecture.",
+      "source_statement": "The target is the universal Conjecture 4 in arXiv:1010.5167v2, §5, p. 10, using Definition 2.1 and the root multiplicity convention in §2."
+    },
+    "dependencies": "The target uses Mathlib complex polynomial roots and evaluation, real powers and sine, the complex metric and Set.InjOn. The infimum agrees with the paper minimum because the continuous moment is coercive.",
+    "domains": "The degree is a positive natural number. The coefficients, roots, centers and evaluation argument are complex. The exponent, moment and radius are real.",
+    "nonvacuity": "Positive-degree powers of z satisfy the degree and origin assumptions, the moment is finite and nonnegative, and a strictly larger real radius exists.",
+    "preparer": "site-publication-b1888baca2dd73748a9ffe1e3d80c476c92f5cfa",
+    "reviewer": "site-review-hwtt6Af8XXUhZFa3aGGvk6Nhdh4s8wZm1Rc3z3hD0BU",
+    "source_sha256": "7e4dea9518f6f1b00f54f7c99f35b0c8d161e230cb4740890d121cf673d0383c",
+    "target_digest": "ae594f4d2f052afb55d2f700caf0ed008ebf8347da6f2db56f19ef4134b8f861"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitry Khavinson",
+      "Rajesh Pereira",
+      "Mihai Putinar",
+      "Edward B. Saff",
+      "Serguei Shimorin"
+    ],
+    "locator": "§5, Conjecture 4, p. 10 (PDF p. 10), following Theorem 5.1 (Alexander–Kakeya).",
+    "path": "README.md",
+    "prior_credit": "Khavinson, Pereira, Putinar, Saff, and Shimorin formulate Conjecture 4 and verify the quadratic case in §5. The cited TrureTuring declaration refutes the full assertion with the degree-four polynomial z − z⁴ at p = 1 and radius 5/8.",
+    "revision": "b1888baca2dd73748a9ffe1e3d80c476c92f5cfa",
+    "sha256": "7e4dea9518f6f1b00f54f7c99f35b0c8d161e230cb4740890d121cf673d0383c"
+  },
+  "source_digest": "7e4dea9518f6f1b00f54f7c99f35b0c8d161e230cb4740890d121cf673d0383c",
+  "sources": {
+    "README.md": {
+      "sha256": "7e4dea9518f6f1b00f54f7c99f35b0c8d161e230cb4740890d121cf673d0383c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen Polynomial\n\n/-- The normalized root moment about a center, counting roots with multiplicity. -/\nnoncomputable def KhavinsonNonunivalenceRadius.rootMoment (F : ℂ[X]) (p : ℝ) (c : ℂ) : ℝ :=\n  ((F.roots.map (fun z => ‖z - c‖ ^ p)).sum / F.natDegree) ^ (1 / p)\n\n/-- The infimum of the normalized root moment over complex centers. -/\nnoncomputable def KhavinsonNonunivalenceRadius.sigma (F : ℂ[X]) (p : ℝ) : ℝ :=\n  ⨅ c : ℂ, KhavinsonNonunivalenceRadius.rootMoment F p c\n\n/-- Conjecture 4 of arXiv:1010.5167v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ F : ℂ[X], F.natDegree = n → F.eval 0 = 0 →\n    ∀ p : ℝ, 1 ≤ p → ∀ r : ℝ, KhavinsonNonunivalenceRadius.sigma F p * Real.sin (Real.pi / n) < r →\n      ¬ Set.InjOn (fun z => F.eval z) (Metric.closedBall (0 : ℂ) r)\n",
+    "state": "preparing",
+    "target_digest": "ae594f4d2f052afb55d2f700caf0ed008ebf8347da6f2db56f19ef4134b8f861"
+  },
+  "target_id": "proposition"
+}

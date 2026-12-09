@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source says “nth degree” and does not print a lower bound. The frozen archive uses the literal positive-degree reading. At n = 1 the sine vanishes and a nonzero linear polynomial is injective on every disk. The cited counterexample has degree four and also answers the usual n ≥ 2 reading suggested by the critical-point context.",
+      "clause": "positive-degree-origin",
+      "conclusion": "For each admissible F, the following radius and exponent clauses require noninjectivity on every qualifying disk.",
+      "definitions": "A positive natDegree forces a nonzero, nonconstant polynomial. Polynomial evaluation at zero gives exactly the root condition.",
+      "dependencies": "The polynomial type over ℂ, natDegree and eval are the Mathlib polynomial operations. The exact degree also fixes the denominator of the root moment.",
+      "hypotheses": "The two polynomial hypotheses are equality of natDegree with n and evaluation zero at the origin. All complex coefficients are allowed.",
+      "nonvacuity": "Powers of z of any positive degree meet the degree and origin hypotheses. Arbitrary coefficients do not require a monic normalization.",
+      "quantifiers": "The proposition ranges over every natural n and every complex polynomial F of that exact degree that vanishes at zero.",
+      "scope_and_credit": "Khavinson, Pereira, Putinar, Saff and Shimorin formulate this conjecture in §5, p. 10. The Alexander–Kakeya theorem supplies the historical context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separately defined Chebyshev radius σ∞ on p. 3 uses a maximum. The frozen exponent range uses the finite moment for every p ≥ 1.",
+      "clause": "finite-exponent",
+      "conclusion": "The radius threshold is computed with the same p chosen for the root moment of this polynomial.",
+      "definitions": "The real exponent is the parameter of the root moment and its outer exponent is the real reciprocal 1/p.",
+      "dependencies": "The definition uses Mathlib real exponentiation on nonnegative complex norms and their normalized sum. At every admissible p the reciprocal is positive.",
+      "hypotheses": "The hypothesis 1 ≤ p includes p = 1. The type ℝ makes each p finite, in line with Definition 2.1.",
+      "nonvacuity": "The allowed exponents include p = 1 and p = 2. Setting p = 1 is sufficient to test the universal conjecture.",
+      "quantifiers": "For each admissible F the proposition quantifies universally over the real exponent p before quantifying over the radius.",
+      "scope_and_credit": "The paragraph after Conjecture 4 identifies p = 1 as its strongest case by the moment monotonicity of Lemma 2.1. Both the source and the Lean target state the universal range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots contribute once per occurrence. If every root is the same, the common root gives a zero moment, which is the global minimum by nonnegativity.",
+      "clause": "root-moment",
+      "conclusion": "If M is the maximum norm of a root, the moment is bounded below by max(0, ‖c‖ − M). The moment is continuous and tends to infinity with ‖c‖, so its infimum is attained on a compact disk and equals the stated minimum.",
+      "definitions": "Over ℂ the root multiset has exactly n entries with multiplicities. Lean sums the pth powers of the norms, divides by natDegree and takes the real power 1/p.",
+      "dependencies": "Polynomial.roots is a multiset. Algebraic closedness of ℂ gives n roots counted with multiplicity, and continuity plus compactness of closed bounded disks identifies the infimum with the minimum.",
+      "hypotheses": "Exact positive degree gives n nonzero and ensures splitting over ℂ. The assumption p ≥ 1 gives continuous increasing real powers with positive exponents on nonnegative inputs.",
+      "nonvacuity": "There is at least one root and the function takes finite values at every center. Its values are bounded below by zero, so the real infimum is an ordinary bounded-below infimum.",
+      "quantifiers": "For each F and p, the infimum ranges over every complex center c. The sum ranges over the entire root multiset.",
+      "scope_and_credit": "Definition 2.1 on p. 3 defines the moment and the paragraph on p. 4 explicitly allows multiple roots. The two Lean definitions encode the statistic used by Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the threshold is outside the premise. Since π/n lies in [0, π] and sigma is nonnegative, every radius satisfying the strict premise is positive.",
+      "clause": "strict-radius",
+      "conclusion": "Every radius strictly above this threshold is subject to the closed-disk noninjectivity assertion.",
+      "definitions": "The threshold is the product of sigma F p and the real sine of π divided by the degree cast to ℝ.",
+      "dependencies": "The threshold depends on the preceding sigma, the real cast of the positive natural degree and Mathlib Real.sin and Real.pi.",
+      "hypotheses": "The Lean hypothesis threshold < r reads r > threshold as in the frozen text and in “radius larger than” on p. 10.",
+      "nonvacuity": "The threshold is a finite real value. For every admissible polynomial and exponent it admits a strictly larger real radius.",
+      "quantifiers": "The quantifier over r ranges over all real numbers and occurs after the choices of n, F and p.",
+      "scope_and_credit": "The strict radius in Conjecture 4 uses the same sine factor as the preceding Alexander–Kakeya criterion and a distinct hypothesis about the root moment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points with |z| = r belong to the closed ball. The strict bound concerns r and leaves these disk boundary points in the domain.",
+      "clause": "closed-disk-noninjectivity",
+      "conclusion": "The conclusion of the frozen proposition is ¬ Set.InjOn. The fixed solution proves the negation of the complete universal proposition by an injective closed-disk witness.",
+      "definitions": "The complex metric satisfies dist z 0 = ‖z‖. Thus Metric.closedBall at zero is the disk |z| ≤ r and Set.InjOn is injectivity of the evaluation restricted to that set.",
+      "dependencies": "Metric.closedBall uses the norm metric on ℂ. The reference proof and the target use the same definition of the evaluation map and the same Set.InjOn predicate.",
+      "hypotheses": "The set has center zero and contains every point whose modulus is at most r. The strict inequality for r is part of the antecedent.",
+      "nonvacuity": "Every qualifying r is positive, so the disk contains zero and nonzero complex points. The frozen hypothesis is satisfied by the cited degree-four witness.",
+      "quantifiers": "For each qualifying radius, the negation of injectivity is equivalent classically to two distinct elements of the same closed disk having equal polynomial values.",
+      "scope_and_credit": "The authors verify the quadratic case in §5. The degree-four refutation of the whole conjecture is credited to the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87305d84a60bdd9354e87d613dd0c44becf187e6824f42859b8e0bbb467dbafb",
+  "repository": "lean4human/L4H-20261209-165201-9491-BorceaNonunivalenceRadius",
+  "reviewer_operation": "site-review-hwtt6Af8XXUhZFa3aGGvk6Nhdh4s8wZm1Rc3z3hD0BU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for each substantive part of Conjecture 4 in arXiv:1010.5167v2, §5, p. 10. The five clauses cover positive exact degree and vanishing at zero, every finite real p ≥ 1, the normalized root moment from Definition 2.1 together with the multiplicity convention on p. 4, the strict radius premise, and noninjectivity of the restriction to the closed disk about zero. The original text leaves the degree floor implicit and the frozen archive records the literal positive-degree reading. The degree-four refutation lies in the nontrivial range n ≥ 2 as well. The surrounding theorem, the authors’ quadratic case and the related variance conjecture retain their respective paper coordinates.",
+  "source_digest": "7e4dea9518f6f1b00f54f7c99f35b0c8d161e230cb4740890d121cf673d0383c",
+  "target_id": "proposition"
+}
